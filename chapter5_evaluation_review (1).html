@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎓 مراجعة الفصل الخامس - التقويم في التربية الخاصة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #7C3AED;
+    --purple-light: #A78BFA;
+    --purple-pale: #EDE9FE;
+    --pink: #EC4899;
+    --pink-light: #F9A8D4;
+    --pink-pale: #FCE7F3;
+    --green: #10B981;
+    --green-light: #6EE7B7;
+    --green-pale: #D1FAE5;
+    --yellow: #F59E0B;
+    --yellow-light: #FCD34D;
+    --yellow-pale: #FEF3C7;
+    --blue: #3B82F6;
+    --blue-light: #93C5FD;
+    --blue-pale: #DBEAFE;
+    --red: #EF4444;
+    --red-pale: #FEE2E2;
+    --bg: #FAFAFA;
+    --white: #FFFFFF;
+    --dark: #1E1B4B;
+    --gray: #6B7280;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    direction: rtl;
+    overflow-x: hidden;
+  }
+
+  /* ===== HEADER ===== */
+  .hero {
+    background: linear-gradient(135deg, var(--purple) 0%, var(--pink) 50%, var(--yellow) 100%);
+    padding: 40px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,0.03) 0deg, transparent 3deg, transparent 30deg);
+    animation: rotateBg 30s linear infinite;
+  }
+  @keyframes rotateBg { to { transform: rotate(360deg); } }
+
+  .hero-content { position: relative; z-index: 1; }
+  .hero h1 {
+    font-family: 'Cairo', sans-serif;
+    font-size: clamp(28px, 5vw, 52px);
+    color: white;
+    font-weight: 900;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    margin-bottom: 10px;
+  }
+  .hero p {
+    color: rgba(255,255,255,0.9);
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .emoji-row { font-size: 36px; margin: 15px 0; letter-spacing: 8px; animation: bounce 2s ease-in-out infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+  /* ===== NAV ===== */
+  .nav {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+    flex-wrap: wrap;
+    background: white;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-btn {
+    padding: 10px 20px;
+    border: 3px solid transparent;
+    border-radius: 50px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: var(--purple-pale);
+    color: var(--purple);
+  }
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--purple);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(124,58,237,0.4);
+  }
+
+  /* ===== SECTIONS ===== */
+  .section { display: none; padding: 30px 20px; max-width: 1100px; margin: 0 auto; }
+  .section.active { display: block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+  .section-title {
+    font-family: 'Cairo', sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--purple-pale), var(--pink-pale));
+    color: var(--purple);
+  }
+
+  /* ===== CARDS GRID ===== */
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 30px; }
+
+  .concept-card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    border-top: 6px solid;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .concept-card::before {
+    content: '';
+    position: absolute;
+    top: -30px; left: -30px;
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    opacity: 0.08;
+  }
+  .concept-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+  .concept-card.purple { border-color: var(--purple); }
+  .concept-card.purple::before { background: var(--purple); }
+  .concept-card.pink { border-color: var(--pink); }
+  .concept-card.pink::before { background: var(--pink); }
+  .concept-card.green { border-color: var(--green); }
+  .concept-card.green::before { background: var(--green); }
+  .concept-card.yellow { border-color: var(--yellow); }
+  .concept-card.yellow::before { background: var(--yellow); }
+  .concept-card.blue { border-color: var(--blue); }
+  .concept-card.blue::before { background: var(--blue); }
+
+  .card-icon { font-size: 42px; margin-bottom: 12px; display: block; }
+  .card-title {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    color: var(--dark);
+    font-family: 'Cairo', sans-serif;
+  }
+  .card-body { font-size: 15px; line-height: 1.8; color: #374151; }
+  .keyword-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    margin: 3px;
+    background: var(--purple-pale);
+    color: var(--purple);
+  }
+  .keyword-badge.pink { background: var(--pink-pale); color: var(--pink); }
+  .keyword-badge.green { background: var(--green-pale); color: var(--green); }
+  .keyword-badge.yellow { background: var(--yellow-pale); color: var(--yellow); }
+  .keyword-badge.blue { background: var(--blue-pale); color: var(--blue); }
+
+  /* ===== COMPARISON TABLE ===== */
+  .compare-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+    margin: 20px 0;
+  }
+  .compare-table th {
+    padding: 16px 20px;
+    font-size: 18px;
+    font-weight: 800;
+    color: white;
+    font-family: 'Cairo', sans-serif;
+  }
+  .compare-table th:first-child { background: var(--purple); border-radius: 16px 0 0 16px; }
+  .compare-table th:last-child { background: var(--pink); border-radius: 0 16px 16px 0; }
+  .compare-table th:nth-child(2) { background: var(--blue); }
+  .compare-table td {
+    padding: 14px 20px;
+    background: white;
+    font-size: 14px;
+    line-height: 1.6;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  }
+  .compare-table td:first-child { border-radius: 12px 0 0 12px; font-weight: 700; }
+  .compare-table td:last-child { border-radius: 0 12px 12px 0; }
+
+  /* ===== CHECKLIST BOX ===== */
+  .checklist-box {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    margin: 15px 0;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  }
+  .checklist-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    color: var(--purple);
+    font-family: 'Cairo', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 15px;
+    margin: 8px 0;
+    border-radius: 12px;
+    background: var(--purple-pale);
+    font-size: 14px;
+    line-height: 1.6;
+    transition: transform 0.2s;
+  }
+  .checklist-item:hover { transform: translateX(-4px); }
+  .checklist-item .num {
+    background: var(--purple);
+    color: white;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .checklist-item.pink-bg { background: var(--pink-pale); }
+  .checklist-item.pink-bg .num { background: var(--pink); }
+  .checklist-item.green-bg { background: var(--green-pale); }
+  .checklist-item.green-bg .num { background: var(--green); }
+  .checklist-item.yellow-bg { background: var(--yellow-pale); }
+  .checklist-item.yellow-bg .num { background: var(--yellow); color: var(--dark); }
+  .checklist-item.blue-bg { background: var(--blue-pale); }
+  .checklist-item.blue-bg .num { background: var(--blue); }
+
+  /* ===== PORTFOLIO SECTION ===== */
+  .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; }
+  .portfolio-item {
+    background: linear-gradient(135deg, var(--purple-pale), var(--pink-pale));
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    border: 2px solid var(--purple-light);
+    transition: all 0.3s;
+  }
+  .portfolio-item:hover { transform: scale(1.03); border-color: var(--purple); }
+  .portfolio-item .p-icon { font-size: 36px; margin-bottom: 10px; display: block; }
+  .portfolio-item h4 { font-size: 16px; font-weight: 800; color: var(--purple); margin-bottom: 8px; font-family: 'Cairo', sans-serif; }
+  .portfolio-item p { font-size: 13px; color: #4B5563; line-height: 1.5; }
+
+  /* ===== MATCH GAME ===== */
+  .game-container { background: white; border-radius: 24px; padding: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+  .game-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .game-col-title {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 800;
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    font-family: 'Cairo', sans-serif;
+  }
+  .game-col-title.situations { background: var(--blue-pale); color: var(--blue); }
+  .game-col-title.methods { background: var(--green-pale); color: var(--green); }
+
+  .game-item {
+    padding: 14px 16px;
+    border-radius: 14px;
+    margin: 8px 0;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    transition: all 0.3s;
+    border: 3px solid transparent;
+    user-select: none;
+  }
+  .game-item.situation { background: var(--blue-pale); color: #1E40AF; }
+  .game-item.method { background: var(--green-pale); color: #065F46; }
+  .game-item:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+  .game-item.selected { border-color: var(--yellow); background: var(--yellow-pale); color: var(--dark); transform: scale(1.02); }
+  .game-item.correct { background: var(--green-pale); border-color: var(--green); color: #065F46; animation: successPop 0.5s ease; }
+  .game-item.wrong { background: var(--red-pale); border-color: var(--red); color: #991B1B; animation: shake 0.5s ease; }
+  @keyframes successPop { 0%{transform:scale(1)} 50%{transform:scale(1.08)} 100%{transform:scale(1)} }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+
+  .game-feedback {
+    margin-top: 15px;
+    padding: 15px 20px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+    display: none;
+  }
+  .game-feedback.show { display: block; animation: fadeIn 0.3s ease; }
+  .game-feedback.correct-fb { background: var(--green-pale); color: #065F46; border: 2px solid var(--green); }
+  .game-feedback.wrong-fb { background: var(--red-pale); color: #991B1B; border: 2px solid var(--red); }
+
+  .game-score {
+    text-align: center;
+    padding: 15px;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--purple);
+    font-family: 'Cairo', sans-serif;
+  }
+  .reset-btn {
+    display: block;
+    margin: 15px auto;
+    padding: 12px 30px;
+    background: var(--purple);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .reset-btn:hover { background: var(--pink); transform: scale(1.05); }
+
+  /* ===== QUIZ ===== */
+  .quiz-container { max-width: 750px; margin: 0 auto; }
+  .quiz-question {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    margin: 20px 0;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+    border-right: 6px solid var(--purple);
+    display: none;
+  }
+  .quiz-question.active { display: block; animation: fadeIn 0.4s ease; }
+  .q-num {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--purple);
+    background: var(--purple-pale);
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .q-type {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--pink);
+    background: var(--pink-pale);
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    margin-right: 8px;
+  }
+  .q-text {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    color: var(--dark);
+  }
+  .q-options { display: flex; flex-direction: column; gap: 10px; }
+  .q-option {
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: #F9FAFB;
+    border: 2px solid #E5E7EB;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s;
+    text-align: right;
+  }
+  .q-option:hover:not(.disabled) { background: var(--purple-pale); border-color: var(--purple-light); }
+  .q-option.correct-opt { background: var(--green-pale) !important; border-color: var(--green) !important; color: #065F46; }
+  .q-option.wrong-opt { background: var(--red-pale) !important; border-color: var(--red) !important; color: #991B1B; }
+  .q-option.disabled { cursor: not-allowed; }
+
+  .tf-options { display: flex; gap: 15px; }
+  .tf-btn {
+    flex: 1;
+    padding: 16px;
+    border-radius: 16px;
+    border: 3px solid #E5E7EB;
+    background: white;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .tf-btn.true-btn:hover:not(.disabled) { background: var(--green-pale); border-color: var(--green); color: var(--green); }
+  .tf-btn.false-btn:hover:not(.disabled) { background: var(--red-pale); border-color: var(--red); color: var(--red); }
+  .tf-btn.correct-tf { background: var(--green-pale); border-color: var(--green); color: #065F46; }
+  .tf-btn.wrong-tf { background: var(--red-pale); border-color: var(--red); color: #991B1B; }
+  .tf-btn.disabled { cursor: not-allowed; }
+
+  .q-explanation {
+    margin-top: 15px;
+    padding: 15px 18px;
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.7;
+    display: none;
+    font-weight: 500;
+  }
+  .q-explanation.show { display: block; animation: fadeIn 0.3s ease; }
+  .q-explanation.correct-exp { background: var(--green-pale); color: #065F46; border-right: 4px solid var(--green); }
+  .q-explanation.wrong-exp { background: var(--red-pale); color: #991B1B; border-right: 4px solid var(--red); }
+
+  /* Quiz Progress */
+  .quiz-progress { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+  .progress-dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: #E5E7EB;
+    transition: all 0.3s;
+  }
+  .progress-dot.done-correct { background: var(--green); }
+  .progress-dot.done-wrong { background: var(--red); }
+  .progress-dot.current { background: var(--yellow); transform: scale(1.3); }
+
+  .quiz-nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+  }
+  .quiz-btn {
+    padding: 13px 30px;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .quiz-btn.next { background: var(--purple); color: white; }
+  .quiz-btn.next:hover { background: var(--pink); transform: scale(1.05); }
+  .quiz-btn.restart { background: var(--yellow-pale); color: var(--dark); }
+  .quiz-btn.restart:hover { background: var(--yellow); }
+
+  /* Results */
+  .results-card {
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    border-radius: 24px;
+    padding: 40px;
+    text-align: center;
+    color: white;
+    margin: 20px 0;
+    display: none;
+  }
+  .results-card.show { display: block; animation: fadeIn 0.5s ease; }
+  .results-score { font-size: 80px; font-weight: 900; line-height: 1; }
+  .results-label { font-size: 22px; margin-top: 10px; opacity: 0.9; }
+  .results-msg { font-size: 28px; font-weight: 800; margin-top: 20px; font-family: 'Cairo', sans-serif; }
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width: 600px) {
+    .game-columns { grid-template-columns: 1fr; }
+    .tf-options { flex-direction: column; }
+    .nav { gap: 6px; }
+    .nav-btn { padding: 8px 14px; font-size: 13px; }
+  }
+
+  /* Confetti animation */
+  .confetti { position: fixed; pointer-events: none; z-index: 999; }
+  .confetti-piece {
+    position: absolute;
+    width: 10px; height: 10px;
+    opacity: 0;
+    animation: confettiFall 3s ease-in forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="emoji-row">📊 🎓 📋 ⭐ 💯</div>
+    <h1>مراجعة الفصل الخامس</h1>
+    <p>التقويم في التربية الخاصة • د. سماح عبد الفتاح مرزوق</p>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <button class="nav-btn active" onclick="showSection('concepts')">🧠 المفاهيم الخاطفة</button>
+  <button class="nav-btn" onclick="showSection('portfolio')">📁 البورتفوليو والملاحظة</button>
+  <button class="nav-btn" onclick="showSection('game')">🧩 لعبة التطابق</button>
+  <button class="nav-btn" onclick="showSection('quiz')">📝 بطولة الأسئلة</button>
+</nav>
+
+<!-- ==================== SECTION 1: CONCEPTS ==================== -->
+<div id="concepts" class="section active">
+  <div class="section-title">🧠 لوحة المفاهيم الخاطفة — Quick Recall Board</div>
+
+  <!-- Big 3 Comparison -->
+  <div class="cards-grid">
+    <div class="concept-card purple">
+      <span class="card-icon">🔢</span>
+      <div class="card-title">القياس Measurement</div>
+      <div class="card-body">
+        <strong>= أرقام فقط!</strong><br>
+        جمع بيانات <u>كمية</u> دون إصدار أي حكم.<br>
+        أدوات: الاختبارات، المقاييس المعيارية.
+        <br><br>
+        <span class="keyword-badge">بيانات رقمية</span>
+        <span class="keyword-badge">لا أحكام</span>
+        <span class="keyword-badge">أداة فقط</span>
+      </div>
+    </div>
+    <div class="concept-card pink">
+      <span class="card-icon">📝</span>
+      <div class="card-title">التقييم Assessment</div>
+      <div class="card-body">
+        <strong>= إصدار حكم مستند لتفسير النمو!</strong><br>
+        يحتوي على "حكم" صادر مستنداً لتحليل المعلمة لتطور الطفل بالنسبة لأهداف التعلم.
+        <br><br>
+        <span class="keyword-badge pink">حكم</span>
+        <span class="keyword-badge pink">تفسير</span>
+        <span class="keyword-badge pink">تطور الطفل</span>
+      </div>
+    </div>
+    <div class="concept-card green">
+      <span class="card-icon">🔄</span>
+      <div class="card-title">التقويم Evaluation</div>
+      <div class="card-body">
+        <strong>= تعديل + وقاية + علاج!</strong><br>
+        لغةً: تعديل الاعوجاج (عمر: "فليقومه").<br>
+        اصطلاحاً: عملية <u>تشخيصية وقائية علاجية</u> تكشف مواطن القوة والضعف وتحسّن العملية التعليمية.
+        <br><br>
+        <span class="keyword-badge green">تشخيص</span>
+        <span class="keyword-badge green">وقاية</span>
+        <span class="keyword-badge green">علاج</span>
+        <span class="keyword-badge green">تحسين</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formative vs Summative -->
+  <div class="checklist-box" style="margin-top: 30px;">
+    <div class="checklist-title">⚡ مقارنة فورية: نوعا التقويم</div>
+    <div style="overflow-x:auto">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>المعيار 📌</th>
+            <th>التقويم التكويني 🌱</th>
+            <th>التقويم النهائي 🏁</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>⏰ التوقيت</td>
+            <td>أثناء التعلم (قبله ومعه)</td>
+            <td>نهاية الفترة المحددة</td>
+          </tr>
+          <tr>
+            <td>🎯 الهدف</td>
+            <td>تغذية راجعة + تحديد مستوى البداية</td>
+            <td>النقل + الشهادات + المقارنة</td>
+          </tr>
+          <tr>
+            <td>🔍 الوظيفة</td>
+            <td>تشخيصية وعلاجية</td>
+            <td>محكية معيارية</td>
+          </tr>
+          <tr>
+            <td>📊 الاستخدام</td>
+            <td>تحديد خطوات التعلم والتدرج</td>
+            <td>مقارنة البرامج المتنافسة</td>
+          </tr>
+          <tr>
+            <td>🤝 التعاون</td>
+            <td>استقلالية المقوم</td>
+            <td>تعاون المقوم والمطور</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Evaluation Functions -->
+  <div class="cards-grid" style="margin-top: 25px;">
+    <div class="concept-card yellow">
+      <span class="card-icon">🏫</span>
+      <div class="card-title">الوظائف التعليمية</div>
+      <div class="card-body">
+        <span class="keyword-badge yellow">تحديد عوامل التقدم/التأخر</span>
+        <span class="keyword-badge yellow">التوجيه والإرشاد المهني</span>
+        <span class="keyword-badge yellow">الكشف عن الحاجات</span>
+        <span class="keyword-badge yellow">تحديد النتائج</span>
+        <span class="keyword-badge yellow">علاج التأخر الصفي</span>
+      </div>
+    </div>
+    <div class="concept-card blue">
+      <span class="card-icon">🏛️</span>
+      <div class="card-title">الوظائف التنظيمية</div>
+      <div class="card-body">
+        <span class="keyword-badge blue">تعديل الأهداف</span>
+        <span class="keyword-badge blue">ترتيبها بالأولويات</span>
+        <span class="keyword-badge blue">الحكم على التجارب</span>
+        <span class="keyword-badge blue">دعم التخطيط</span>
+        <span class="keyword-badge blue">مساعدة أولياء الأمور</span>
+        <span class="keyword-badge blue">تسهيل التطوير</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Elements of Evaluation -->
+  <div class="checklist-box" style="margin-top: 25px;">
+    <div class="checklist-title">🏗️ العناصر الأساسية التي يقوم عليها التقويم (5 عناصر)</div>
+    <div class="checklist-item"><div class="num">1</div><div><strong>التخطيط:</strong> خطة واضحة + تحديد الهدف + معرفة البيانات المطلوبة</div></div>
+    <div class="checklist-item pink-bg"><div class="num">2</div><div><strong>الشمول:</strong> نواحي متعددة (اتجاهات، ميول، تفكير، توافق اجتماعي)</div></div>
+    <div class="checklist-item green-bg"><div class="num">3</div><div><strong>الاستمرار:</strong> مستمر في الحياة العملية لا يقتصر على مرة واحدة</div></div>
+    <div class="checklist-item yellow-bg"><div class="num">4</div><div><strong>الفروق الفردية:</strong> الاعتراف بها وتأثيرها على النتائج</div></div>
+    <div class="checklist-item blue-bg"><div class="num">5</div><div><strong>الأساس العلمي:</strong> الصدق + الثبات + الموضوعية</div></div>
+  </div>
+
+  <!-- Evaluation Areas -->
+  <div class="checklist-box" style="margin-top: 25px;">
+    <div class="checklist-title">🗺️ مجالات التقويم السبعة</div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px;">
+      <div class="checklist-item"><div class="num">1</div><div><strong>تقويم الأهداف:</strong> وضوحها، إجرائيتها، إمكانية تحققها، تسلسلها</div></div>
+      <div class="checklist-item pink-bg"><div class="num">2</div><div><strong>تقويم المنهج:</strong> تسلسل المحتوى، تكامل العناصر، الفروق الفردية</div></div>
+      <div class="checklist-item green-bg"><div class="num">3</div><div><strong>تقويم المتعلمين:</strong> النمو المعرفي، المهارات، التكيف الشخصي</div></div>
+      <div class="checklist-item yellow-bg"><div class="num">4</div><div><strong>تقويم نمو الجماعة:</strong> أعمال المجموعات والعلاقات بينها</div></div>
+      <div class="checklist-item blue-bg"><div class="num">5</div><div><strong>تأثير الروضة على المجتمع:</strong> المخرجات وتأثيرها، رأي المواطنين</div></div>
+      <div class="checklist-item"><div class="num">6</div><div><strong>تقويم المعلمة:</strong> التخطيط، الكفاءة، النمو المهني، علاقاتها</div></div>
+      <div class="checklist-item pink-bg"><div class="num">7</div><div><strong>التقويم الذاتي:</strong> المقوم يحدد مواطن القوة والضعف في ممارساته المهنية</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 2: PORTFOLIO ==================== -->
+<div id="portfolio" class="section">
+  <div class="section-title">📁 البورتفوليو والملاحظة — The Checklist Box</div>
+
+  <!-- Observation Rules -->
+  <div class="checklist-box">
+    <div class="checklist-title">👁️ شروط تسجيل الملاحظة الستة (للامتحان!)</div>
+    <div class="checklist-item"><div class="num">1</div><div><strong>🎯 الموضوعية:</strong> عدم التحيز بالسلب أو الإيجاب نحو الطفل/الملاحظ</div></div>
+    <div class="checklist-item pink-bg"><div class="num">2</div><div><strong>🔍 دقة الوصف:</strong> وصف السلوك بدقة وموضوعية مع توضيح الظروف والمؤثرات</div></div>
+    <div class="checklist-item green-bg"><div class="num">3</div><div><strong>⏳ الاستمرارية:</strong> مراقبة مهارات ومعارف واتجاهات الطفل حتى تحقق الهدف</div></div>
+    <div class="checklist-item yellow-bg"><div class="num">4</div><div><strong>⚡ التسجيل الفوري:</strong> التسجيل فور الملاحظة في السجل الخاص مباشرةً</div></div>
+    <div class="checklist-item blue-bg"><div class="num">5</div><div><strong>📈 المقارنة الزمنية:</strong> مقارنة نتائج السلوك الملاحظ بما سبق تسجيله</div></div>
+    <div class="checklist-item"><div class="num">6</div><div><strong>🗂️ تفريغ الأدوات:</strong> تحليل شرائط التسجيل/الفيديو/الصور بدقة وموضوعية</div></div>
+  </div>
+
+  <!-- Feedback Rules -->
+  <div class="checklist-box" style="margin-top: 20px;">
+    <div class="checklist-title">🔄 التغذية الراجعة — مواصفاتها الأربعة</div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;">
+      <div class="checklist-item" style="justify-content: center; text-align: center; flex-direction: column;">
+        <div style="font-size: 32px; margin-bottom: 8px;">⚡</div>
+        <div class="num" style="margin: 0 auto 8px;">1</div>
+        <strong>فورية</strong><br>
+        <small style="color:#6B7280">تُقدَّم فور الانتهاء لأن الذاكرة حديثة</small>
+      </div>
+      <div class="checklist-item pink-bg" style="justify-content: center; text-align: center; flex-direction: column;">
+        <div style="font-size: 32px; margin-bottom: 8px;">🔎</div>
+        <div class="num" style="margin: 0 auto 8px; background: var(--pink);">2</div>
+        <strong>مفصلة</strong><br>
+        <small style="color:#6B7280">تمكّن المتعلم من التعلم من أخطائه</small>
+      </div>
+      <div class="checklist-item green-bg" style="justify-content: center; text-align: center; flex-direction: column;">
+        <div style="font-size: 32px; margin-bottom: 8px;">🌐</div>
+        <div class="num" style="margin: 0 auto 8px; background: var(--green);">3</div>
+        <strong>شاملة</strong><br>
+        <small style="color:#6B7280">إيجابية وسلبية من جميع الجوانب</small>
+      </div>
+      <div class="checklist-item yellow-bg" style="justify-content: center; text-align: center; flex-direction: column;">
+        <div style="font-size: 32px; margin-bottom: 8px;">👤</div>
+        <div class="num" style="margin: 0 auto 8px; background: var(--yellow); color: var(--dark);">4</div>
+        <strong>شخصية</strong><br>
+        <small style="color:#6B7280">تُظهر اهتمام المعلمة بكل طفل</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Portfolio Details -->
+  <div class="checklist-box" style="margin-top: 20px;">
+    <div class="checklist-title">📚 البورتفوليو / ملف الإنجاز — كل ما تحتاجه ليلة الامتحان</div>
+
+    <div class="concept-card purple" style="margin-bottom: 20px;">
+      <span class="card-icon">📂</span>
+      <div class="card-title">تعريف البورتفوليو</div>
+      <div class="card-body">
+        ملف أو حافظة تتضمن <strong>نماذج من إنتاج الطفل</strong> التي تعبر عن المهارات والأنشطة المرتبطة بمواقف التعلم خلال فترة معينة. وسيلة لتقويم أداء الطفل في جوانبه المتعددة (لغوية، رياضية، علمية، فنية).
+      </div>
+    </div>
+
+    <div class="portfolio-grid">
+      <div class="portfolio-item">
+        <span class="p-icon">🎨</span>
+        <h4>الغلاف</h4>
+        <p>بلاستيك بألوان جذابة + اسم وصورة الطفل + يشارك الطفل في زخرفته</p>
+      </div>
+      <div class="portfolio-item">
+        <span class="p-icon">📑</span>
+        <h4>الأقسام</h4>
+        <p>مقسّم بحسب نوعية الأنشطة وعلاقتها بنواتج التعلم + يميز بلون/صورة</p>
+      </div>
+      <div class="portfolio-item">
+        <span class="p-icon">📅</span>
+        <h4>التنظيم الزمني</h4>
+        <p>يُكتب التاريخ على المحتويات وتُصنَّف بترتيب زمني مستمر</p>
+      </div>
+      <div class="portfolio-item">
+        <span class="p-icon">⚖️</span>
+        <h4>المقارنة</h4>
+        <p>مقارنة أعمال الطفل السابقة بالحالية لرصد مستوى التحسن</p>
+      </div>
+      <div class="portfolio-item">
+        <span class="p-icon">📋</span>
+        <h4>أداة التقويم المستمر</h4>
+        <p>يحتوي على أداة التقويم المستمر لطفل الروضة محدثة دورياً</p>
+      </div>
+      <div class="portfolio-item">
+        <span class="p-icon">🏫</span>
+        <h4>البيانات الإدارية</h4>
+        <p>اسم الروضة + رقم/رمز الصف + المستوى + العام الدراسي</p>
+      </div>
+    </div>
+
+    <div style="margin-top: 20px; padding: 18px; background: var(--yellow-pale); border-radius: 16px; border-right: 4px solid var(--yellow);">
+      <strong>💡 الفرق بين التقويم والتقييم في سياق البورتفوليو:</strong><br>
+      <span style="color: #065F46;"><strong>التقويم</strong> = جمع وتحليل المعلومات على مدى زمني (يستطيع الطفل عمله وتطبيقه وقوله) → هدفه: <strong>تحسين تعلم الطفل</strong></span><br>
+      <span style="color: #991B1B;"><strong>التقييم</strong> = "حكم" صادر مستنداً لتحليل المعلمة لتطور الطفل بالنسبة لأهداف التعلم</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 3: MATCH GAME ==================== -->
+<div id="game" class="section">
+  <div class="section-title">🧩 لعبة تطابق وسائل التواصل مع الأهل</div>
+
+  <div class="game-container">
+    <div class="game-score" id="gameScore">النقاط: 0 / 0</div>
+
+    <div class="game-columns">
+      <div>
+        <div class="game-col-title situations">📋 المواقف والتحديات</div>
+        <div class="game-item situation" data-id="s1" onclick="selectItem(this,'situation')">
+          👶 الطفل جديد في الروضة وتريد المعلمة بناء ثقة مع الأسرة يومياً بشكل طبيعي
+        </div>
+        <div class="game-item situation" data-id="s2" onclick="selectItem(this,'situation')">
+          📊 المعلمة لديها معلومات هامة عن تقدم الطفل وتريد مناقشتها بتفصيل مع ولي الأمر
+        </div>
+        <div class="game-item situation" data-id="s3" onclick="selectItem(this,'situation')">
+          📣 المديرة تريد إعلام جميع الأسر عن خطة الفصل القادم والأنشطة المقبلة
+        </div>
+        <div class="game-item situation" data-id="s4" onclick="selectItem(this,'situation')">
+          👪 مجموعة من الأطفال لديهم نفس المشكلة والمعلمة تريد إشراك أهاليهم في الحل
+        </div>
+      </div>
+      <div>
+        <div class="game-col-title methods">🌐 وسائل التواصل المناسبة</div>
+        <div class="game-item method" data-id="m1" onclick="selectItem(this,'method')">
+          🤝 الاتصال غير الرسمي الصباحي (وقت التوصيل والاستلام)
+        </div>
+        <div class="game-item method" data-id="m2" onclick="selectItem(this,'method')">
+          💼 المقابلة الشخصية الرسمية (مُعدّة مسبقاً)
+        </div>
+        <div class="game-item method" data-id="m3" onclick="selectItem(this,'method')">
+          📰 الرسائل الإخبارية والمطبوعات للأسر
+        </div>
+        <div class="game-item method" data-id="m4" onclick="selectItem(this,'method')">
+          👥 اللقاءات الجماعية / ندوات الوالدين
+        </div>
+      </div>
+    </div>
+
+    <div id="gameFeedback" class="game-feedback"></div>
+
+    <button class="reset-btn" onclick="resetGame()">🔄 إعادة اللعبة</button>
+  </div>
+
+  <!-- Hint Box -->
+  <div class="checklist-box" style="margin-top: 25px;">
+    <div class="checklist-title">💡 ملخص وسائل التواصل مع أولياء الأمور</div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;">
+      <div class="checklist-item"><div class="num">1</div><div><strong>الاتصال غير الرسمي:</strong> صباحاً ومساءً وقت التوصيل + مكالمات هاتفية + برقيات التهاني</div></div>
+      <div class="checklist-item pink-bg"><div class="num">2</div><div><strong>المقابلة الشخصية:</strong> أنجح الأساليب — حوار عميق — تُعدّ مسبقاً — تكشف الدوافع الخفية</div></div>
+      <div class="checklist-item green-bg"><div class="num">3</div><div><strong>الزيارة المنزلية:</strong> تُعرّف المعلمة بالبيئة الأسرية — تُشعر الطفل بمكانة خاصة</div></div>
+      <div class="checklist-item yellow-bg"><div class="num">4</div><div><strong>اللقاءات الجماعية:</strong> لمناقشة مشكلات متشابهة — تبادل الرأي بين الطرفين</div></div>
+      <div class="checklist-item blue-bg"><div class="num">5</div><div><strong>الرسائل الإخبارية:</strong> مطبوعات جذابة خالية من الأخطاء — للخطط والملخصات البحثية</div></div>
+      <div class="checklist-item"><div class="num">6</div><div><strong>ندوات الوالدين:</strong> بناء علاقة وثيقة — موضوعات مشتركة (الطفل المدلل، المحروم...)</div></div>
+      <div class="checklist-item pink-bg"><div class="num">7</div><div><strong>لوحات البيانات والنشرات:</strong> توصيل معلومات عاجلة — يجب أن تكون جذابة ومنظمة</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 4: QUIZ ==================== -->
+<div id="quiz" class="section">
+  <div class="section-title">📝 بطولة الـ 10 أسئلة الأكاديمية — بابل شيت الفاينال 🔥</div>
+
+  <div class="quiz-container">
+    <div class="quiz-progress" id="quizProgress"></div>
+
+    <!-- Questions -->
+    <div id="q1" class="quiz-question active">
+      <span class="q-num">سؤال 1 من 10</span>
+      <span class="q-type">اختيار من متعدد</span>
+      <div class="q-text">⚡ ما الفرق الجوهري بين التقييم والتقويم؟ اختر الإجابة الأدق علمياً:</div>
+      <div class="q-options">
+        <div class="q-option" data-answer="a" onclick="answerMCQ(this,1)">أ) التقييم أشمل لأنه يشمل التقويم</div>
+        <div class="q-option" data-answer="b" onclick="answerMCQ(this,1)">ب) التقويم = جمع وتحليل المعلومات عبر الزمن، والتقييم = حكم مستند لتحليل وتفسير التطور</div>
+        <div class="q-option" data-answer="c" onclick="answerMCQ(this,1)">ج) التقويم يستخدم في الاختبارات فقط</div>
+        <div class="q-option" data-answer="d" onclick="answerMCQ(this,1)">د) لا فرق بينهما في التربية الخاصة</div>
+      </div>
+      <div class="q-explanation" id="exp1">
+        ✅ <strong>الصواب: ب</strong><br>
+        حسب د. سماح مرزوق: التقويم = "جمع وتحليل المعلومات على مدى زمني من خلال الشواهد التي يمكن ملاحظتها عن ما يستطيع الطفل عمله وتطبيقه وقوله، وهدفه الأساسي تحسّن تعلم الطفل." أما التقييم فهو "حكم" صادر مستنداً إلى تحليل وتفسير المعلمة لتطور الطفل بالنسبة إلى توقعات وأهداف التعلم.
+      </div>
+    </div>
+
+    <div id="q2" class="quiz-question">
+      <span class="q-num">سؤال 2 من 10</span>
+      <span class="q-type">صواب أو خطأ</span>
+      <div class="q-text">🔍 "التقويم التكويني يُجرى في نهاية الفترة المحددة لكل تقويم تعليمي وتُستخدم نتائجه للنقل ومنح الشهادات." — هل هذه العبارة صحيحة؟</div>
+      <div class="tf-options">
+        <button class="tf-btn true-btn" onclick="answerTF(this,2,'true')">✅ صواب</button>
+        <button class="tf-btn false-btn" onclick="answerTF(this,2,'false')">❌ خطأ</button>
+      </div>
+      <div class="q-explanation" id="exp2">
+        ❌ <strong>الإجابة: خطأ</strong><br>
+        هذا وصف التقويم <strong>النهائي</strong> وليس التكويني! التقويم التكويني يبدأ قبيل عملية التعلم ويستمر معها، وله وظائف تشخيصية وعلاجية، ويعطي تقدير مبدئي لتحديد مستوى بداية التعلم ويوفر تغذية راجعة.
+      </div>
+    </div>
+
+    <div id="q3" class="quiz-question">
+      <span class="q-num">سؤال 3 من 10</span>
+      <span class="q-type">اختيار من متعدد</span>
+      <div class="q-text">📁 ما الذي يُميّز البورتفوليو كأداة تقويم عن غيره من الأدوات؟</div>
+      <div class="q-options">
+        <div class="q-option" data-answer="a" onclick="answerMCQ(this,3)">أ) أنه اختبار موحد معياري للأطفال</div>
+        <div class="q-option" data-answer="b" onclick="answerMCQ(this,3)">ب) أنه يحتوي نماذج من إنتاج الطفل الفعلي تُظهر تطوره بتسلسل زمني مستمر</div>
+        <div class="q-option" data-answer="c" onclick="answerMCQ(this,3)">ج) يُستخدم مرة واحدة في نهاية العام</div>
+        <div class="q-option" data-answer="d" onclick="answerMCQ(this,3)">د) يقتصر على الجانب الأكاديمي فقط</div>
+      </div>
+      <div class="q-explanation" id="exp3">
+        ✅ <strong>الصواب: ب</strong><br>
+        البورتفوليو هو ملف أو حافظة تتضمن نماذج مما أنتجه الطفل تعبر عن المهارات والأنشطة المرتبطة بمواقف التعلم في فترة معينة. تشير محتوياته إلى تطور مستوى نمو الطفل بتسلسل زمني مستمر، ويشمل جوانب فنية وأكاديمية متعددة (لغوية، رياضية، علمية).
+      </div>
+    </div>
+
+    <div id="q4" class="quiz-question">
+      <span class="q-num">سؤال 4 من 10</span>
+      <span class="q-type">صواب أو خطأ</span>
+      <div class="q-text">👁️ "الاستمرارية تعني أن المعلمة تسجّل ملاحظاتها مرة أسبوعياً فقط لضمان الدقة." — صواب أم خطأ؟</div>
+      <div class="tf-options">
+        <button class="tf-btn true-btn" onclick="answerTF(this,4,'true')">✅ صواب</button>
+        <button class="tf-btn false-btn" onclick="answerTF(this,4,'false')">❌ خطأ</button>
+      </div>
+      <div class="q-explanation" id="exp4">
+        ❌ <strong>الإجابة: خطأ</strong><br>
+        الاستمرارية تعني مراقبة مهارات ومعارف واتجاهات الطفل <strong>باستمرار حتى يتحقق الهدف من الملاحظة</strong>، وليس بتحديد وتيرة معينة كأسبوعية. كما أن التسجيل يجب أن يكون <strong>فورياً</strong> في كل مرة، وليس مرة واحدة أسبوعياً.
+      </div>
+    </div>
+
+    <div id="q5" class="quiz-question">
+      <span class="q-num">سؤال 5 من 10</span>
+      <span class="q-type">اختيار من متعدد</span>
+      <div class="q-text">🔢 ما العنصر الذي يُعدّ شرطاً أساسياً في الأساس العلمي للتقويم؟</div>
+      <div class="q-options">
+        <div class="q-option" data-answer="a" onclick="answerMCQ(this,5)">أ) الصدق + الثبات + الموضوعية معاً</div>
+        <div class="q-option" data-answer="b" onclick="answerMCQ(this,5)">ب) الصدق فقط لأن الوسيلة تقيس ما وضعت لقياسه</div>
+        <div class="q-option" data-answer="c" onclick="answerMCQ(this,5)">ج) الثبات فقط لأن التناسق أهم</div>
+        <div class="q-option" data-answer="d" onclick="answerMCQ(this,5)">د) الموضوعية فقط كعدم التأثر بالعوامل المزاجية</div>
+      </div>
+      <div class="q-explanation" id="exp5">
+        ✅ <strong>الصواب: أ</strong><br>
+        الأساس العلمي للتقويم يستند على ثلاثة ركائز مجتمعة: (أ) <strong>الصدق</strong>: اختيار الوسيلة التي تقيس ما وضعت له بالضبط. (ب) <strong>الثبات</strong>: أن يعطي التقويم نتائج متسقة في نفس الجانب. (ج) <strong>الموضوعية</strong>: عدم تأثر النتائج بالعوامل المزاجية للمُقيِّم.
+      </div>
+    </div>
+
+    <div id="q6" class="quiz-question">
+      <span class="q-num">سؤال 6 من 10</span>
+      <span class="q-type">صواب أو خطأ</span>
+      <div class="q-text">🤝 "المقابلة الشخصية مع ولي الأمر يجب أن تكون مرتجلة وعفوية حتى تكون طبيعية وغير رسمية." — صواب أم خطأ؟</div>
+      <div class="tf-options">
+        <button class="tf-btn true-btn" onclick="answerTF(this,6,'true')">✅ صواب</button>
+        <button class="tf-btn false-btn" onclick="answerTF(this,6,'false')">❌ خطأ</button>
+      </div>
+      <div class="q-explanation" id="exp6">
+        ❌ <strong>الإجابة: خطأ</strong><br>
+        حسب د. سماح مرزوق: "لا يجب أن تكون المقابلة حديثاً مرتجلاً، فعلى المعلمة أن تُعدّ للمقابلة جيداً قبل فترة من انعقادها، وذلك بمراجعة المعلومات ذات الصلة بالطفل والتفكير بأفضل طريقة لعرضها على الوالدين مع المحافظة على سلاسة الحديث."
+      </div>
+    </div>
+
+    <div id="q7" class="quiz-question">
+      <span class="q-num">سؤال 7 من 10</span>
+      <span class="q-type">اختيار من متعدد</span>
+      <div class="q-text">🏗️ عند تقويم الأنشطة التعليمية، ما الخطوة التي يجب على المعلمة تحديدها أولاً قبل تنفيذ النشاط؟</div>
+      <div class="q-options">
+        <div class="q-option" data-answer="a" onclick="answerMCQ(this,7)">أ) تحديد الصعوبات والأخطاء المتوقعة</div>
+        <div class="q-option" data-answer="b" onclick="answerMCQ(this,7)">ب) تحديد الأهداف الخاصة للنشاط أولاً</div>
+        <div class="q-option" data-answer="c" onclick="answerMCQ(this,7)">ج) قيام المتعلمين بالتقويم الذاتي</div>
+        <div class="q-option" data-answer="d" onclick="answerMCQ(this,7)">د) الجلوس مع المجموعات الصغيرة</div>
+      </div>
+      <div class="q-explanation" id="exp7">
+        ✅ <strong>الصواب: ب</strong><br>
+        لسلامة تقويم الأنشطة، يجب على المعلمة أولاً: <strong>تحديد الأهداف الخاصة للنشاط</strong>، ثم تحديد معرفة المتعلمين السابقة، ثم تحديد الصعوبات والأخطاء المتوقعة. الترتيب الصحيح: أهداف → معرفة سابقة → صعوبات متوقعة.
+      </div>
+    </div>
+
+    <div id="q8" class="quiz-question">
+      <span class="q-num">سؤال 8 من 10</span>
+      <span class="q-type">صواب أو خطأ</span>
+      <div class="q-text">📈 "يُعدّ التقويم جزءاً لا يتجزأ من عمليتَي التعليم والتعلم ويستمر باستمرارهما، وهو ليس غاية بل وسيلة لتحسين العملية التعليمية." — صواب أم خطأ؟</div>
+      <div class="tf-options">
+        <button class="tf-btn true-btn" onclick="answerTF(this,8,'true')">✅ صواب</button>
+        <button class="tf-btn false-btn" onclick="answerTF(this,8,'false')">❌ خطأ</button>
+      </div>
+      <div class="q-explanation" id="exp8">
+        ✅ <strong>الإجابة: صواب</strong><br>
+        هذا التعريف الجامع للتقويم الوارد في الكتاب حرفياً: "التقويم جزء لا يتجزأ من عمليتي التعليم والتعلم يستمر باستمرارهما ... وهو ليس غاية ولكنه وسيلة ترمي إلى تحسين العملية التعليمية وليس مجرد عملية قياس، بل يتضمن تحليل نتائج القياس وتشخيص نواحي القوة والضعف."
+      </div>
+    </div>
+
+    <div id="q9" class="quiz-question">
+      <span class="q-num">سؤال 9 من 10</span>
+      <span class="q-type">اختيار من متعدد</span>
+      <div class="q-text">🎓 ما هدف توثيق الملاحظات بالبورتفوليو من حيث العائد على المعلمة؟</div>
+      <div class="q-options">
+        <div class="q-option" data-answer="a" onclick="answerMCQ(this,9)">أ) توفير سجل للأرشفة الإدارية فقط</div>
+        <div class="q-option" data-answer="b" onclick="answerMCQ(this,9)">ب) توفير سجل مفصل وشواهد مستمرة عن تعلم الطفل ومجهوداته لتقويم تطور نموه</div>
+        <div class="q-option" data-answer="c" onclick="answerMCQ(this,9)">ج) لتقديمه للأهالي بدلاً من المقابلات</div>
+        <div class="q-option" data-answer="d" onclick="answerMCQ(this,9)">د) لا هدف محدد، هو مجرد تنظيم للأوراق</div>
+      </div>
+      <div class="q-explanation" id="exp9">
+        ✅ <strong>الصواب: ب</strong><br>
+        عندما تقوم المعلمة بتوثيق الملاحظات فإنها توفر "سجل مفصل وشواهد مستمرة عن تعلم الطفل ومجهوداته." وتستطيع المعلمة بعدها تقويم تطور نمو الأطفال وتحديد المواقف المستقبلية للتعلم المناسبة لميول واحتياجات ومواطن القوة عند الأطفال.
+      </div>
+    </div>
+
+    <div id="q10" class="quiz-question">
+      <span class="q-num">سؤال 10 من 10</span>
+      <span class="q-type">صواب أو خطأ</span>
+      <div class="q-text">🔄 "التقويم النهائي يعتمد على محك معياري ويُفيد في مقارنة البرامج المتنافسة للأخذ بالصالح منها." — صواب أم خطأ؟</div>
+      <div class="tf-options">
+        <button class="tf-btn true-btn" onclick="answerTF(this,10,'true')">✅ صواب</button>
+        <button class="tf-btn false-btn" onclick="answerTF(this,10,'false')">❌ خطأ</button>
+      </div>
+      <div class="q-explanation" id="exp10">
+        ✅ <strong>الإجابة: صواب</strong><br>
+        من خصائص التقويم النهائي في الكتاب: "يعتمد على محك ويمكن أن يكون مرجعي معياري" + "يؤكد على الحاجة إلى التعاون بين المقوم والمطور" + <strong>"يفيد في مقارنة البرامج المتنافسة لأجل الأخذ بالصالح منها."</strong>
+      </div>
+    </div>
+
+    <!-- Results Card -->
+    <div class="results-card" id="resultsCard">
+      <div class="results-score" id="finalScore">0/10</div>
+      <div class="results-label">إجاباتك الصحيحة</div>
+      <div class="results-msg" id="resultsMsg">💪</div>
+      <button class="quiz-btn restart" style="margin-top:20px" onclick="restartQuiz()">🔄 إعادة الاختبار</button>
+    </div>
+
+    <!-- Navigation -->
+    <div class="quiz-nav" id="quizNav">
+      <button class="quiz-btn next" onclick="nextQuestion()" id="nextBtn" disabled>السؤال التالي ⬅️</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confetti Container -->
+<div class="confetti" id="confettiContainer"></div>
+
+<script>
+  // ===== NAVIGATION =====
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  // ===== MATCH GAME =====
+  const correctMatches = { s1: 'm1', s2: 'm2', s3: 'm3', s4: 'm4' };
+  const feedbackTexts = {
+    's1-m1': { correct: true, text: '🎉 ممتاز! الاتصال غير الرسمي الصباحي هو الأنسب لبناء الثقة التدريجية مع الأسر الجديدة. يحدث هذا يومياً أثناء التوصيل والاستلام.' },
+    's1-m2': { correct: false, text: '❌ المقابلة الرسمية ثقيلة للبداية. الأنسب هو الاتصال غير الرسمي الصباحي لبناء الثقة تدريجياً.' },
+    's1-m3': { correct: false, text: '❌ الرسائل الإخبارية عامة وليست مخصصة. الاتصال الصباحي أنسب لبناء العلاقة الشخصية.' },
+    's1-m4': { correct: false, text: '❌ اللقاءات الجماعية للمجموعات لا للأسر الجديدة بشكل فردي. الأنسب الاتصال الفردي غير الرسمي.' },
+    's2-m1': { correct: false, text: '❌ المحادثة الصباحية سريعة وغير مناسبة للمعلومات التفصيلية. المقابلة الشخصية الأعمق والأنجح.' },
+    's2-m2': { correct: true, text: '🎉 صحيح! المقابلة الشخصية هي "أنجح السبل" للحوار التفصيلي ولكشف الدوافع الخفية وتبادل المعلومات المهمة.' },
+    's2-m3': { correct: false, text: '❌ الرسائل الإخبارية تُرسل لجميع الأسر ولا تُغني عن الحوار التفصيلي الفردي المطلوب هنا.' },
+    's2-m4': { correct: false, text: '❌ اللقاء الجماعي ليس مناسباً لمناقشة معلومات طفل بعينه بتفصيل. المقابلة الشخصية هي الأنسب.' },
+    's3-m1': { correct: false, text: '❌ الاتصال الصباحي محدود ولا يصل لجميع الأسر. الرسائل الإخبارية هي الأنسب للإعلام الجماعي.' },
+    's3-m2': { correct: false, text: '❌ المقابلة الشخصية تستغرق وقتاً طويلاً لكل أسرة. الرسائل الإخبارية أكفأ لتوصيل المعلومات الجماعية.' },
+    's3-m3': { correct: true, text: '🎉 ممتاز! الرسائل الإخبارية والمطبوعات هي الوسيلة المثلى لإعلام جميع الأسر بالخطط والأنشطة المقبلة.' },
+    's3-m4': { correct: false, text: '❌ ندوات الوالدين للنقاش لا للإخبار فقط. الرسائل الإخبارية أسرع وأوسع وصولاً للإعلام الجماعي.' },
+    's4-m1': { correct: false, text: '❌ الاتصال الصباحي فردي وسريع لا يتيح المناقشة الجماعية للمشكلات. اللقاءات الجماعية الأنسب.' },
+    's4-m2': { correct: false, text: '❌ المقابلات الفردية مُكلفة وقتياً لمشكلات مشتركة. اللقاء الجماعي يخدم المجموعة كلها معاً.' },
+    's4-m3': { correct: false, text: '❌ الرسائل الإخبارية إخبارية وليست تفاعلية. اللقاءات الجماعية تتيح النقاش والحلول المشتركة.' },
+    's4-m4': { correct: true, text: '🎉 ممتاز! اللقاءات الجماعية/ندوات الوالدين هي الأنسب عندما يواجه مجموعة من الأطفال مشكلات متشابهة.' },
+  };
+
+  let selectedSituation = null;
+  let selectedMethod = null;
+  let matchScore = 0;
+  let matchTotal = 0;
+  let solvedSituations = new Set();
+
+  function selectItem(el, type) {
+    const id = el.dataset.id;
+    if (el.classList.contains('correct') || el.classList.contains('wrong')) return;
+    if (type === 'situation' && solvedSituations.has(id)) return;
+
+    if (type === 'situation') {
+      document.querySelectorAll('.game-item.situation.selected').forEach(e => e.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedSituation = id;
+    } else {
+      document.querySelectorAll('.game-item.method.selected').forEach(e => e.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedMethod = id;
+    }
+
+    if (selectedSituation && selectedMethod) {
+      checkMatch();
+    }
+  }
+
+  function checkMatch() {
+    const key = selectedSituation + '-' + selectedMethod;
+    const fb = feedbackTexts[key] || { correct: false, text: 'حاول مجدداً!' };
+    const sSit = document.querySelector(`.game-item[data-id="${selectedSituation}"]`);
+    const sMet = document.querySelector(`.game-item[data-id="${selectedMethod}"]`);
+    const fbEl = document.getElementById('gameFeedback');
+
+    matchTotal++;
+
+    if (fb.correct) {
+      sSit.classList.remove('selected');
+      sMet.classList.remove('selected');
+      sSit.classList.add('correct');
+      sMet.classList.add('correct');
+      sSit.style.pointerEvents = 'none';
+      sMet.style.pointerEvents = 'none';
+      solvedSituations.add(selectedSituation);
+      matchScore++;
+      fbEl.className = 'game-feedback show correct-fb';
+      if (matchScore === 4) { setTimeout(launchConfetti, 300); }
+    } else {
+      sSit.classList.add('wrong');
+      sMet.classList.add('wrong');
+      setTimeout(() => {
+        sSit.classList.remove('wrong', 'selected');
+        sMet.classList.remove('wrong', 'selected');
+      }, 1000);
+      fbEl.className = 'game-feedback show wrong-fb';
+    }
+
+    fbEl.innerHTML = fb.text;
+    document.getElementById('gameScore').textContent = `النقاط: ${matchScore} / ${matchTotal}`;
+    selectedSituation = null;
+    selectedMethod = null;
+  }
+
+  function resetGame() {
+    document.querySelectorAll('.game-item').forEach(el => {
+      el.classList.remove('correct', 'wrong', 'selected');
+      el.style.pointerEvents = '';
+    });
+    selectedSituation = null;
+    selectedMethod = null;
+    matchScore = 0;
+    matchTotal = 0;
+    solvedSituations.clear();
+    document.getElementById('gameScore').textContent = 'النقاط: 0 / 0';
+    const fbEl = document.getElementById('gameFeedback');
+    fbEl.className = 'game-feedback';
+    fbEl.innerHTML = '';
+  }
+
+  // ===== QUIZ =====
+  const correctAnswers = {
+    1: 'b', 2: 'false', 3: 'b', 4: 'false', 5: 'a',
+    6: 'false', 7: 'b', 8: 'true', 9: 'b', 10: 'true'
+  };
+  let currentQ = 1;
+  let quizAnswers = {};
+  let quizResults = {};
+
+  function initQuiz() {
+    const prog = document.getElementById('quizProgress');
+    prog.innerHTML = '';
+    for (let i = 1; i <= 10; i++) {
+      const dot = document.createElement('div');
+      dot.className = 'progress-dot' + (i === 1 ? ' current' : '');
+      dot.id = 'dot' + i;
+      prog.appendChild(dot);
+    }
+  }
+
+  function answerMCQ(el, qNum) {
+    if (quizAnswers[qNum]) return;
+    const answer = el.dataset.answer;
+    quizAnswers[qNum] = answer;
+    const correct = correctAnswers[qNum];
+    const exp = document.getElementById('exp' + qNum);
+    const options = el.parentElement.querySelectorAll('.q-option');
+
+    options.forEach(opt => {
+      opt.classList.add('disabled');
+      opt.style.pointerEvents = 'none';
+      const optAnswer = opt.dataset.answer;
+      if (optAnswer === correct) opt.classList.add('correct-opt');
+      else if (optAnswer === answer && answer !== correct) opt.classList.add('wrong-opt');
+    });
+
+    quizResults[qNum] = (answer === correct);
+    exp.className = 'q-explanation show ' + (quizResults[qNum] ? 'correct-exp' : 'wrong-exp');
+    updateProgress(qNum, quizResults[qNum]);
+    document.getElementById('nextBtn').disabled = false;
+  }
+
+  function answerTF(el, qNum, answer) {
+    if (quizAnswers[qNum]) return;
+    quizAnswers[qNum] = answer;
+    const correct = correctAnswers[qNum];
+    const exp = document.getElementById('exp' + qNum);
+    const btns = el.parentElement.querySelectorAll('.tf-btn');
+
+    btns.forEach(b => b.classList.add('disabled'));
+    btns.forEach(b => {
+      const isTrue = b.classList.contains('true-btn');
+      const bVal = isTrue ? 'true' : 'false';
+      if (bVal === correct) b.classList.add('correct-tf');
+      else if (bVal === answer && answer !== correct) b.classList.add('wrong-tf');
+    });
+
+    quizResults[qNum] = (answer === correct);
+    exp.className = 'q-explanation show ' + (quizResults[qNum] ? 'correct-exp' : 'wrong-exp');
+    updateProgress(qNum, quizResults[qNum]);
+    document.getElementById('nextBtn').disabled = false;
+  }
+
+  function updateProgress(qNum, correct) {
+    const dot = document.getElementById('dot' + qNum);
+    dot.classList.remove('current');
+    dot.classList.add(correct ? 'done-correct' : 'done-wrong');
+  }
+
+  function nextQuestion() {
+    if (currentQ >= 10) {
+      showResults();
+      return;
+    }
+    document.getElementById('q' + currentQ).classList.remove('active');
+    currentQ++;
+    document.getElementById('q' + currentQ).classList.add('active');
+    const dot = document.getElementById('dot' + currentQ);
+    dot.classList.add('current');
+    document.getElementById('nextBtn').disabled = !quizAnswers[currentQ];
+
+    if (currentQ === 10) {
+      document.getElementById('nextBtn').textContent = 'إنهاء الاختبار 🏁';
+    }
+  }
+
+  function showResults() {
+    document.querySelectorAll('.quiz-question').forEach(q => q.classList.remove('active'));
+    const score = Object.values(quizResults).filter(v => v).length;
+    const card = document.getElementById('resultsCard');
+    card.classList.add('show');
+    document.getElementById('finalScore').textContent = score + '/10';
+
+    let msg = '';
+    if (score >= 9) { msg = '🌟 ممتاز! أنت جاهز للامتحان!'; launchConfetti(); }
+    else if (score >= 7) { msg = '💪 جيد جداً! راجع الأسئلة الخاطئة!'; }
+    else if (score >= 5) { msg = '📚 جيد! تحتاج مراجعة أكثر'; }
+    else { msg = '🔁 راجع المادة مجدداً ثم حاول!'; }
+    document.getElementById('resultsMsg').textContent = msg;
+    document.getElementById('quizNav').style.display = 'none';
+  }
+
+  function restartQuiz() {
+    currentQ = 1;
+    quizAnswers = {};
+    quizResults = {};
+    document.querySelectorAll('.quiz-question').forEach(q => q.classList.remove('active'));
+    document.getElementById('q1').classList.add('active');
+    document.getElementById('resultsCard').classList.remove('show');
+    document.getElementById('quizNav').style.display = '';
+    document.getElementById('nextBtn').disabled = true;
+    document.getElementById('nextBtn').textContent = 'السؤال التالي ⬅️';
+
+    document.querySelectorAll('.q-option').forEach(o => { o.className = 'q-option'; o.style.pointerEvents = ''; });
+    document.querySelectorAll('.tf-btn').forEach(b => {
+      b.className = b.classList.contains('true-btn') ? 'tf-btn true-btn' : 'tf-btn false-btn';
+    });
+    document.querySelectorAll('.q-explanation').forEach(e => e.className = 'q-explanation');
+    initQuiz();
+  }
+
+  // ===== CONFETTI =====
+  function launchConfetti() {
+    const colors = ['#7C3AED','#EC4899','#10B981','#F59E0B','#3B82F6','#EF4444'];
+    const container = document.getElementById('confettiContainer');
+    container.innerHTML = '';
+    for (let i = 0; i < 60; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.cssText = `
+        left: ${Math.random() * 100}vw;
+        top: 0;
+        background: ${colors[Math.floor(Math.random() * colors.length)]};
+        border-radius: ${Math.random() > 0.5 ? '50%' : '0'};
+        animation-delay: ${Math.random() * 2}s;
+        animation-duration: ${2 + Math.random() * 2}s;
+      `;
+      container.appendChild(piece);
+    }
+    setTimeout(() => container.innerHTML = '', 5000);
+  }
+
+  // INIT
+  initQuiz();
+</script>
+</body>
+</html>
